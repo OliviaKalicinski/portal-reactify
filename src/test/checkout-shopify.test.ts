@@ -103,11 +103,11 @@ describe("paraCheckoutShopify", () => {
 });
 
 describe("chave da virada", () => {
-  it("até a virada a chave fica em yampi: o cliente continua indo à Yampi", () => {
-    // No dia da virada este teste muda junto com a chave (DESTINO = "shopify").
-    expect(DESTINO).toBe("yampi");
+  it("depois da virada (01/12) a chave fica em shopify: o cliente vai ao carrinho da Shopify", () => {
+    // Na VOLTA este teste muda junto com a chave (DESTINO = "yampi").
+    expect(DESTINO).toBe("shopify");
     const u = new URL(buildCheckoutUrl("https://seguro.comidadedragao.com.br/r/AK5VFR5RLO", { utm_source: "lp-mordida" }, "hero"));
-    expect(u.hostname).toBe("seguro.comidadedragao.com.br");
+    expect(u.hostname).toBe("www.comidadedragao.com.br");
   });
 });
 

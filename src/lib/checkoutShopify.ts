@@ -19,7 +19,7 @@
 
 export type DestinoCheckout = "shopify" | "yampi";
 
-export const DESTINO: DestinoCheckout = "yampi";
+export const DESTINO: DestinoCheckout = "shopify";
 
 const LOJA = "https://www.comidadedragao.com.br";
 const HOST_YAMPI = "seguro.comidadedragao.com.br";

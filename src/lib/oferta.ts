@@ -14,7 +14,7 @@
  */
 import { DESTINO } from "./checkoutShopify";
 
-export const FRETE_GRATIS: boolean = true;
+export const FRETE_GRATIS: boolean = false;
 
 /** Escolhe o texto com frete grátis ou o texto sem frete grátis. */
 export function fg<T>(comFreteGratis: T, semFreteGratis: T): T {

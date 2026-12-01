@@ -1,3 +1,4 @@
+import { VIA_YAMPI } from "@/lib/oferta";
 import { useEffect } from "react";
 import { captureEntryUtms, buildCheckoutUrl } from "@/lib/utm";
 import { trackViewContent, trackAddToCart } from "@/lib/pixel";
@@ -218,7 +219,7 @@ const FAQ = [
   },
   {
     q: "Como funciona a entrega e o frete?",
-    a: `Despachamos em até 1 dia útil pra todo o Brasil, com compra <strong>100% segura</strong> via Yampi — cartão, Pix ou boleto. O frete é calculado no checkout, pelo seu CEP.`,
+    a: `Despachamos em até 1 dia útil pra todo o Brasil, com compra <strong>100% segura</strong>${VIA_YAMPI} — cartão, Pix ou boleto. O frete é calculado no checkout, pelo seu CEP.`,
   },
 ];
 
@@ -540,7 +541,7 @@ const Grub = () => {
           </a>
 
           <p className="grb-hero-note" style={{ marginTop: 16 }}>
-            Compra 100% segura via Yampi · cartão, Pix ou boleto
+            Compra 100% segura{VIA_YAMPI} · cartão, Pix ou boleto
           </p>
         </div>
       </section>

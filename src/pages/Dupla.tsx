@@ -1,3 +1,4 @@
+import { VIA_YAMPI } from "@/lib/oferta";
 import { useEffect } from "react";
 import { captureEntryUtms, buildCheckoutUrl } from "@/lib/utm";
 import { Link } from "react-router-dom";
@@ -127,7 +128,7 @@ const FAQ = [
   },
   {
     q: "Como funciona a entrega?",
-    a: "Despachamos em até 1 dia útil pra todo o Brasil. <strong>O frete aparece no checkout</strong> pelo seu CEP. Compra <strong>100% segura</strong> via Yampi com cartão, Pix ou boleto.",
+    a: `Despachamos em até 1 dia útil pra todo o Brasil. <strong>O frete aparece no checkout</strong> pelo seu CEP. Compra <strong>100% segura</strong>${VIA_YAMPI} com cartão, Pix ou boleto.`,
   },
 ];
 
@@ -314,7 +315,7 @@ const Dupla = () => {
           </a>
 
           <p className="cur-hero-note" style={{ marginTop: 16 }}>
-            Frete pelo CEP no checkout · compra 100% segura via Yampi
+            Frete pelo CEP no checkout · compra 100% segura{VIA_YAMPI}
           </p>
         </div>
       </section>
