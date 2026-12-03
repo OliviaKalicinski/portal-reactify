@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { act } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Mordida from "@/pages/Mordida";
+import { VARIANTE_POR_TOKEN } from "@/lib/checkoutShopify";
+import { FRETE_GRATIS } from "@/lib/oferta";
 
 /**
  * STICKY DA LP /mordida — a barra só pode aparecer DEPOIS que o CTA da hero
@@ -97,21 +99,35 @@ describe("sticky da LP /mordida", () => {
     expect(visivel()).toBe(true);
   });
 
-  it("o botão do sticky leva pro kit, com cta_pos=sticky", () => {
+  /* 03/12/2026: desde 28/07 a Mordida AVULSA é o produto principal (o kit virou o link
+     secundário) e, desde a virada de 01/12, o botão vai ao carrinho da Shopify. A variante
+     sai da tabela do checkout, não de um número escrito aqui. */
+  it("o botão do sticky leva ao carrinho da Shopify com a Mordida, com cta_pos=sticky", () => {
     renderizar();
     const link = barra().querySelector("a")!;
     const url = new URL(link.getAttribute("href")!);
-    expect(url.pathname).toContain("kit-mordida-suplemento");
-    expect(url.searchParams.get("cta_pos")).toBe("sticky");
+    expect(url.hostname).toBe("www.comidadedragao.com.br");
+    expect(url.pathname).toBe(`/cart/${VARIANTE_POR_TOKEN.AK5VFR5RLO.variante}:1`);
+    expect(url.searchParams.get("attributes[cta_pos]")).toBe("sticky");
   });
 });
 
 describe("bloco da oferta", () => {
-  it("mostra o preço e o CTA de compra", () => {
+  /* 03/12/2026: sem preço escrito no teste (preço muda na loja). O que se trava é que
+     a oferta e a barra mostram o MESMO preço, que o botão vai ao carrinho, e que a página
+     não promete frete grátis enquanto a chave FRETE_GRATIS estiver desligada. */
+  it("mostra o mesmo preço na oferta e na barra, e o botão de compra vai ao carrinho", () => {
     renderizar();
-    // O preço aparece 2x de propósito: no bloco da oferta e na barra sticky.
-    expect(screen.getAllByText(/R\$ 145,00/).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText(/Compre o kit com frete grátis/).length).toBeGreaterThan(0);
+    const preco = document.querySelector(".mdp-oferta-preco-valor")!.textContent!.trim();
+    expect(preco).toMatch(/^R\$ \d+,\d{2}$/);
+    expect(document.querySelector(".mdp-sticky-price")!.textContent).toContain(preco);
+    const botao = document.querySelector<HTMLAnchorElement>('a[data-cta="oferta"]')!;
+    expect(new URL(botao.href).pathname).toBe(`/cart/${VARIANTE_POR_TOKEN.AK5VFR5RLO.variante}:1`);
+  });
+
+  it("não promete frete grátis com a chave desligada", () => {
+    renderizar();
+    if (!FRETE_GRATIS) expect(document.body.textContent ?? "").not.toMatch(/frete grátis/i);
   });
 
   it("não chama o PRODUTO de hipoalergênico em lugar nenhum", () => {
