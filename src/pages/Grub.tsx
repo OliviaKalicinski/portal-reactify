@@ -1,3 +1,4 @@
+import { VIA_YAMPI } from "@/lib/oferta";
 import { useEffect } from "react";
 import { captureEntryUtms, buildCheckoutUrl } from "@/lib/utm";
 import { trackViewContent, trackAddToCart } from "@/lib/pixel";
@@ -93,7 +94,7 @@ const CHIPS = [
   "🦎 Répteis e anfíbios",
   "🛡️ Compra segura",
   "🏭 Fábrica registrada",
-  "💚 Garantia 14 dias",
+  "💚 7 dias para devolver",
 ];
 
 /* ⚠️ REBALANCEADO 28/07 (feedback da Olivia): a praticidade fica, mas o
@@ -218,7 +219,7 @@ const FAQ = [
   },
   {
     q: "Como funciona a entrega e o frete?",
-    a: `Despachamos em até 1 dia útil pra todo o Brasil, com compra <strong>100% segura</strong> via Yampi — cartão, Pix ou boleto. O frete é calculado no checkout, pelo seu CEP.`,
+    a: `Despachamos em até 1 dia útil pra todo o Brasil, com compra <strong>100% segura</strong>${VIA_YAMPI} — cartão, Pix ou boleto. O frete é calculado no checkout, pelo seu CEP.`,
   },
 ];
 
@@ -232,12 +233,7 @@ const Grub = () => {
   const daydeal = isDayOfClienteActive(); // 🧪 flag Dia do Cliente — src/lib/promotions.ts
   return (
     <div className="grub-lp">
-      <PageMeta
-        title="Alimentação para répteis e anfíbios · três insetos num pó — Comida de Dragão"
-        description="Alimento em pó de três insetos — larva, grilo e tenébrio — já com o cálcio certo. Mistura com água e vira gel. Para gecko, teiú, dragão-barbudo e mais."
-        image={OG_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/grub" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="grb-hero">
@@ -492,7 +488,7 @@ const Grub = () => {
               congelar em porções.
             </li>
             <li className="grb-problema-item">
-              <b>Não colou?</b> — <strong>a gente devolve seu dinheiro em 14 dias.</strong>
+              <b>Não colou?</b> — <strong>chama a gente no WhatsApp que a gente resolve.</strong>
             </li>
           </ul>
         </div>
@@ -540,7 +536,7 @@ const Grub = () => {
           </a>
 
           <p className="grb-hero-note" style={{ marginTop: 16 }}>
-            Compra 100% segura via Yampi · cartão, Pix ou boleto
+            Compra 100% segura{VIA_YAMPI} · cartão, Pix ou boleto
           </p>
         </div>
       </section>
@@ -565,10 +561,9 @@ const Grub = () => {
           <div className="grb-garantia">
             <div className="grb-garantia-icon">💚</div>
             <div>
-              <div className="grb-garantia-title">Garantia da matilha</div>
+              <div className="grb-garantia-title">Devolução em 7 dias</div>
               <div className="grb-garantia-text">
-                Se ele não topar em 14 dias da entrega, a gente devolve seu dinheiro.
-                Sem letrinha miúda.
+                Mudou de ideia? São 7 dias para devolver, com o produto lacrado.
               </div>
             </div>
           </div>

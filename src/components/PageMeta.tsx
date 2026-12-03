@@ -1,15 +1,11 @@
 import { useEffect } from "react";
+import { METAS, IMAGEM_PADRAO } from "@/lib/metas";
 
 /**
  * PageMeta — SEO tags por página
  *
- * Como usar (não mudou nada pra quem chama):
- *   <PageMeta
- *     title="Produtos — Comida de Dragão"
- *     description="7 SKUs de proteína BSF pra pets..."
- *     image="/assets/images/kit-completo.png"  // opcional, usa default
- *     preload="/assets/images/hero.jpg"        // opcional, a imagem de LCP
- *   />
+ * Como usar (03/12/2026: o texto saiu das páginas e mora em src/lib/metas.ts):
+ *   <PageMeta rota="/produtos" preload="/assets/images/hero.jpg" />
  *
  * Gera title + description + canonical + OG (Facebook/WhatsApp) + Twitter Card.
  *
@@ -38,16 +34,14 @@ import { useEffect } from "react";
  */
 
 interface Props {
-  title: string;
-  description: string;
-  image?: string;      // caminho relativo ou absoluto
+  /** a rota em src/lib/metas.ts: título, descrição, imagem e noindex moram lá */
+  rota: string;
   type?: string;       // default: "website"
-  noindex?: boolean;   // true pra 404 e páginas internas
   preload?: string;    // imagem de LCP: vira <link rel="preload" as="image">
 }
 
 const SITE_URL = "https://www.comidadedragao.com.br";
-const DEFAULT_IMAGE = "/assets/images/og-default.jpg";   // 19/08: JPG 1200x675 — WhatsApp/Facebook nao renderizam WebP no card de link
+const DEFAULT_IMAGE = IMAGEM_PADRAO;   // 19/08: JPG 1200x675 — WhatsApp/Facebook nao renderizam WebP no card de link
 
 const abs = (path: string) => {
   if (path.startsWith("http")) return path;
@@ -80,16 +74,12 @@ const setLink = (rel: string, href: string, extra?: Record<string, string>) => {
   if (extra) for (const [k, v] of Object.entries(extra)) el.setAttribute(k, v);
 };
 
-const PageMeta = ({
-  title,
-  description,
-  image = DEFAULT_IMAGE,
-  type = "website",
-  noindex = false,
-  preload,
-}: Props) => {
+const PageMeta = ({ rota, type = "website", preload }: Props) => {
+  const meta = METAS[rota] ?? METAS["*"];
+  const { title, description, image = DEFAULT_IMAGE, noindex = false } = meta;
   useEffect(() => {
-    const canonical = window.location.href;
+    /* sem a query: com ela, cada UTM virava um endereço "oficial" diferente (03/12/2026) */
+    const canonical = window.location.origin + window.location.pathname;
     const absImage = abs(image);
 
     document.title = title;

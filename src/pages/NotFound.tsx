@@ -31,11 +31,7 @@ const NotFound = () => {
 
   return (
     <div className="portal-page notfound-page skin-1">
-      <PageMeta
-        title="Não encontrado · Comida de Dragão"
-        description="O Dragão não achou essa página. Volta pro hub."
-        noindex
-      />
+      <PageMeta rota="*" />
 
       <section className="notfound-hero">
         <div className="notfound-hero-bg" />

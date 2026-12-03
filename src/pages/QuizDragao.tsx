@@ -427,11 +427,7 @@ const QuizDragao = () => {
 
   return (
     <div className={`qsd8 cf-pink qd${skin}`}>
-      <PageMeta
-        title="Que dragão mora na sua casa? — Comida de Dragão"
-        description="Seis perguntas sobre o seu pet. No fim, o veredito do Dragão, com a foto dele dentro, pra você guardar."
-        image="/assets/images/og-qual-dragao.jpg"
-      />
+      <PageMeta rota="/qual-dragao" />
 
       {/* rabiscos dos cards, nas bordas — os cards têm; as telas estavam em cor
           chapada. Puro acabamento: z-index baixo, sem clique, sem leitura. */}

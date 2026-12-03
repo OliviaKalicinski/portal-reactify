@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import DragonLogo from "@/components/DragonLogo";
 import PageMeta from "@/components/PageMeta";
 import "./Ciencia.css";
+import { fg } from "@/lib/oferta";
 
 /* ──────────────────────────────────────────────────────────────
    LP /ciencia — B-side magazine editorial (estilo Fyrre)
@@ -178,7 +179,7 @@ const MOTIVOS: Motivo[] = [
     quoteFonte: "Comparativo de preço por grama de proteína · 2025.",
     evidencias: [
       "1 pacote 90g rende até 30 dias pra cão pequeno",
-      "Clube do Dragão · 10% off + frete grátis",
+      fg("Clube do Dragão · 10% off + frete grátis", "Clube do Dragão · 10% off"),
       "Menos gasto veterinário com problema alimentar",
     ],
   },
@@ -254,11 +255,7 @@ export default function Ciencia() {
           sem twitter:*. Como o index.html agora marca os defaults com
           data-rh, um <Helmet> parcial arriscava derrubar as tags adotadas.
           O PageMeta emite o conjunto inteiro e e o padrao das outras 27. */}
-      <PageMeta
-        title="10 motivos científicos · Comida de Dragão"
-        description="A ciência por trás do petisco de larva BSF: alergia alimentar, digestão, aprovação do MAPA e custo-benefício — 10 motivos, com as fontes de cada um."
-        image="/assets/images/produtos/kit-caes.webp"
-      />
+      <PageMeta rota="/ciencia" />
 
       {/* ════ MASTHEAD MAGAZINE ═════════════════════════════════ */}
       <header className="cie-mast">

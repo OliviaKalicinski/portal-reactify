@@ -172,11 +172,7 @@ export default function Obrigado() {
 
   return (
     <div className="obg-page" data-phase={phase}>
-      <PageMeta
-        title="Acesso liberado · Comida de Dragão"
-        description="Você está dentro da caverna do Dragão."
-        noindex
-      />
+      <PageMeta rota="/obrigado" />
 
       {/* ════ FASE BOOT — pop-up flutuante do @dragao ═══════════ */}
       {phase === "boot" && (

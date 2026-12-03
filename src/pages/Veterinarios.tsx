@@ -283,11 +283,7 @@ const Veterinarios = () => {
   useEffect(() => { captureEntryUtms(); }, []);
   return (
     <div className="portal-page parceiros-page skin-2">
-      <PageMeta
-        title="Quero ser Vet Parceiro — Comida de Dragão"
-        description="Seja veterinário parceiro da Comida de Dragão. Amostras pra pacientes, cupom exclusivo, comissão por indicação e treinamento técnico. Entra na matilha."
-        image="/assets/images/poster-punk-converte.webp"
-      />
+      <PageMeta rota="/veterinarios" />
       <MarqueeBar items={MARQUEE_TOP} />
 
       {/* ══ HERO ══════════════════════════════════════════════════ */}

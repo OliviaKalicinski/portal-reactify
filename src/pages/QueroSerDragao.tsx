@@ -133,11 +133,7 @@ const QueroSerDragao = () => {
   return (
     <div className="qsd8 fofo fofo-verde">
       {egg && <TrashEgg onClose={() => setEgg(false)} />}
-      <PageMeta
-        title="Quero ser Dragão — Comida de Dragão"
-        description="Seja parceiro Comida de Dragão. Produtos pra testar, cupom exclusivo e comissão por venda. Entra na matilha."
-        image="/assets/images/poster-punk-converte.webp"
-      />
+      <PageMeta rota="/quero-ser-dragao" />
 
       {/* filtro duotone (ink -> lime) aplicado aos PNGs de pixel */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

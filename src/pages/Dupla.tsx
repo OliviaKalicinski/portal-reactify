@@ -1,3 +1,4 @@
+import { VIA_YAMPI } from "@/lib/oferta";
 import { useEffect } from "react";
 import { captureEntryUtms, buildCheckoutUrl } from "@/lib/utm";
 import { Link } from "react-router-dom";
@@ -44,7 +45,7 @@ const CHIPS = [
   "🚚 Entrega Brasil",
   "🛡️ Compra segura",
   "🏭 Reg. MAPA",
-  "💚 Garantia 14 dias",
+  "💚 7 dias para devolver",
 ];
 
 /* ÂNGULO "VÍCIO DO BOM": o petisco que o cão ama E que faz bem por dentro.
@@ -119,7 +120,7 @@ const FAQ = [
   },
   {
     q: "E se ele não comer?",
-    a: "Na maioria das vezes o bloqueio é do tutor 😅. Mistura as larvinhas na ração e deixa ele decidir — a taxa de aceitação surpreende. E tem a <strong>garantia da matilha: 14 dias</strong>.",
+    a: "Na maioria das vezes o bloqueio é do tutor 😅. Mistura as larvinhas na ração e deixa ele decidir — a taxa de aceitação surpreende. E, se mudar de ideia, são <strong>7 dias para devolver, com o produto lacrado</strong>.",
   },
   {
     q: "Meu veterinário não conhece",
@@ -127,7 +128,7 @@ const FAQ = [
   },
   {
     q: "Como funciona a entrega?",
-    a: "Despachamos em até 1 dia útil pra todo o Brasil. <strong>O frete aparece no checkout</strong> pelo seu CEP. Compra <strong>100% segura</strong> via Yampi com cartão, Pix ou boleto.",
+    a: `Despachamos em até 1 dia útil pra todo o Brasil. <strong>O frete aparece no checkout</strong> pelo seu CEP. Compra <strong>100% segura</strong>${VIA_YAMPI} com cartão, Pix ou boleto.`,
   },
 ];
 
@@ -135,12 +136,7 @@ const Dupla = () => {
   useEffect(() => { captureEntryUtms(); }, []);
   return (
     <div className="curiosidade-lp dupla-lp">
-      <PageMeta
-        title="O petisco que seu cão ama — e que faz bem | Comida de Dragão"
-        description="Larva de inseto, comida de verdade. O raro petisco que o cão vira vício e o corpo aproveita. Kit Original + Mordida."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/dupla" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="cur-hero">
@@ -281,7 +277,7 @@ const Dupla = () => {
               <b>Use de recompensa</b> — o Original inteiro vira petisco de treino, um de cada vez.
             </li>
             <li className="cur-problema-item">
-              <b>Não colou mesmo?</b> — <strong>a gente devolve seu dinheiro em 14 dias.</strong> Sem letrinha miúda.
+              <b>Não colou mesmo?</b> — <strong>chama a gente no WhatsApp que a gente resolve.</strong>
             </li>
           </ul>
 
@@ -314,7 +310,7 @@ const Dupla = () => {
           </a>
 
           <p className="cur-hero-note" style={{ marginTop: 16 }}>
-            Frete pelo CEP no checkout · compra 100% segura via Yampi
+            Frete pelo CEP no checkout · compra 100% segura{VIA_YAMPI}
           </p>
         </div>
       </section>
@@ -339,8 +335,8 @@ const Dupla = () => {
           <div className="cur-garantia">
             <div className="cur-garantia-icon">💚</div>
             <div className="cur-garantia-body">
-              <strong>Garantia da matilha</strong>
-              <span>Se seu cão não topar em 14 dias da entrega, a gente devolve seu dinheiro. Sem letrinha miúda.</span>
+              <strong>Devolução em 7 dias</strong>
+              <span>Mudou de ideia? Você tem 7 dias corridos depois de receber para devolver, com o produto lacrado.</span>
             </div>
           </div>
         </div>
