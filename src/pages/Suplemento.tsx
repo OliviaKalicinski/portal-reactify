@@ -194,12 +194,7 @@ const Suplemento = () => {
      sozinhos e dois descontos na mesma página confundem. */
   return (
     <div className="suplemento-lp">
-      <PageMeta
-        title="Suplemento Integral — no mínimo 40% de proteína pra todos os cães"
-        description="Suplemento em pó com no mínimo 40% de proteína de Mosca Soldado Negra. Hipoalergênico, cúrcuma e spirulina, acompanha dosador. Polvilha na ração e pronto."
-        image={OG_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/suplemento" preload={HERO_IMG} />
       {/* preload da hero image — melhora LCP em tráfego pago */}
 
       {/* ════ HERO ═══════════════════════════════════════════════ */}

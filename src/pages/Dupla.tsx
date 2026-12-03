@@ -136,12 +136,7 @@ const Dupla = () => {
   useEffect(() => { captureEntryUtms(); }, []);
   return (
     <div className="curiosidade-lp dupla-lp">
-      <PageMeta
-        title="O petisco que seu cão ama — e que faz bem | Comida de Dragão"
-        description="Larva de inseto, comida de verdade. O raro petisco que o cão vira vício e o corpo aproveita. Kit Original + Mordida."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/dupla" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="cur-hero">

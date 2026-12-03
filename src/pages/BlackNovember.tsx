@@ -201,10 +201,7 @@ export default function BlackNovember() {
 
   return (
     <div className="bn bng bnk">
-      <PageMeta
-        title="Black November — Comida de Dragão"
-        description={`Compre um kit e ganhe um suplemento. E o suplemento avulso pela metade do preço. ${JANELA_POR_EXTENSO[0].toUpperCase() + JANELA_POR_EXTENSO.slice(1)}.`}
-      />
+      <PageMeta rota="/black-november" />
 
       {/* Fita zebrada passante, no molde da faixa da /halloween. */}
       <div className="bn-faixa" aria-label={`Black November da Comida de Dragão: compre um kit e ganhe um suplemento, ${JANELA_POR_EXTENSO}`}>

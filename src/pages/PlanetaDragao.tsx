@@ -506,11 +506,7 @@ const PlanetaDragao = () => {
 
   return (
     <div className="planeta-lp">
-      <PageMeta
-        title="Planeta Dragão — bom pro pet, bom pro planeta | Comida de Dragão"
-        description="Ajude o Draga a limpar a cidade, ganhe o pote e vire o Drakão. Petisco BSF que cuida do pet e do planeta. Semana do Meio Ambiente. Cupom PLANETA."
-        image="/assets/games/planeta/drakao_color.png"
-      />
+      <PageMeta rota="/planeta-dragao" />
 
       <div className="os-menubar">
         <span className="os-menu-brand"><DragonLogo className="os-menu-logo" /> 🌱 Semana do Meio Ambiente · 5–12 jun</span>

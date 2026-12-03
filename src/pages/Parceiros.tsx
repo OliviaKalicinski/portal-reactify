@@ -138,11 +138,7 @@ const Parceiros = () => {
   return (
     <div className="qsd8 fofo fofo-verde">
       {egg && <TrashEgg onClose={() => setEgg(false)} />}
-      <PageMeta
-        title="Parceiros · Comida de Dragão"
-        description="Seja creator da Comida de Dragão. Comissão de até 18%, produto a cada vídeo, cupom exclusivo e liberdade criativa. Entra na matilha."
-        image="/assets/images/poster-punk-converte.webp"
-      />
+      <PageMeta rota="/parceiros" />
 
       {/* filtro duotone (ink -> rosa) aplicado aos PNGs de pixel */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

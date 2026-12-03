@@ -112,10 +112,7 @@ const Rango = () => {
 
   return (
     <div className={`portal-page theme-light skin-2 rango-page rango-venda rj-page${VISUAL_FOFO ? " rj-fofo" : ""}`}>
-      <PageMeta
-        title="Rango do Dragão — o alimento completo da Comida de Dragão, feito com inseto"
-        description="Comida natural úmida e completa para cães adultos, com proteína de inseto. Pouch de 500 g."
-      />
+      <PageMeta rota="/rango" />
 
       {/* sem a faixa rolante do topo (Olivia, 10/10: "tira a faixa"): os botões sobem para a primeira tela */}
       <main className="rj-painel">

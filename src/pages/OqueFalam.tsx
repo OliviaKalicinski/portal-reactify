@@ -155,11 +155,7 @@ const OqueFalam = () => {
 
   return (
     <div className="qsd8 cf-pink fofo fofo-verde">
-      <PageMeta
-        title="O que falam da Comida de Dragão — 177 avaliações reais, 4,91★"
-        description="Avaliações reais de clientes da Comida de Dragão (larva BSF pra pets): 177 publicadas, média 4,91★. Sem filtro, sem roteiro — o que a matilha escreveu de verdade."
-        image="/assets/images/produtos/kit-caes.png"
-      />
+      <PageMeta rota="/oquefalam" />
 
       {/* filtro duotone dos assets */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

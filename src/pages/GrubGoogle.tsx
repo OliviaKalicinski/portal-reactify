@@ -269,13 +269,7 @@ const GrubGoogle = () => {
           busca organica. Esta existe so pra separar o trafego do Google Ads
           (utm_source proprio + GOOGLE10 embutido). O AdsBot rastreia a landing
           page independente do noindex. */}
-      <PageMeta
-        noindex
-        title="Alimentação para répteis e anfíbios · três insetos num pó — Comida de Dragão"
-        description="Alimento em pó de três insetos — larva, grilo e tenébrio — já com o cálcio certo. Mistura com água e vira gel. Para gecko, teiú, dragão-barbudo e mais."
-        image={OG_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/g/grub" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="grb-hero">

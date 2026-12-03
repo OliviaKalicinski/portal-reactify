@@ -141,12 +141,7 @@ const Curiosidade = () => {
   const daydeal = isDayOfClienteActive(); // 🧪 flag Dia do Cliente — src/lib/promotions.ts
   return (
     <div className="curiosidade-lp">
-      <PageMeta
-        title="O petisco que seu cão ama — e que faz bem | Comida de Dragão"
-        description={`Larva de inseto: 1 ingrediente, 88,9% digestível, comida de verdade. O raro petisco que o cão vira vício e o corpo aproveita. Kit Cachorro${fg(" com frete grátis", "")}.`}
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/curiosidade" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="cur-hero">

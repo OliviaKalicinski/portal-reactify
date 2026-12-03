@@ -1238,11 +1238,7 @@ const Portal = () => {
   );
 
   const meta = (
-    <PageMeta
-      title="Comida de Dragão — Hub do Dragão"
-      description="Nojento é o desperdício. Proteína de inseto pra pets — 88,9% de digestibilidade, feita na nossa biofábrica em Cachoeiras de Macacu. Mais que um alimento, uma revolução."
-      image="/assets/images/canal-dragao-cover.webp"
-    />
+    <PageMeta rota="/" />
   );
 
   if (VISUAL_JANELAS) {

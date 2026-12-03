@@ -344,10 +344,7 @@ const Webinar = () => {
 
   return (
     <div className="portal-page theme-light skin-2 webinar-page">
-      <PageMeta
-        title="Inseto e cogumelo: o que muda no seu pet — webinar grátis 08/09"
-        description="Comida de Dragão e Cogumelos Pet se encontram pra falar de inovação no mercado pet: como inseto e cogumelo beneficiam cão e gato. Grátis, 8/09, 18h30."
-      />
+      <PageMeta rota="/webinar" />
 
       <MarqueeBar />
 

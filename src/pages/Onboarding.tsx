@@ -11,11 +11,7 @@ import PageMeta from "@/components/PageMeta";
 const Onboarding = () => {
   return (
     <>
-      <PageMeta
-        title="Manual do Criador · Comida de Dragão"
-        description="Manual do Criador da Casa de Lives — entre na nossa matilha."
-        noindex
-      />
+      <PageMeta rota="/onboarding" />
       <iframe
         src="/onboarding-amplify/index.html"
         title="Manual do Criador"

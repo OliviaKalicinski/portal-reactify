@@ -255,11 +255,7 @@ export default function Ciencia() {
           sem twitter:*. Como o index.html agora marca os defaults com
           data-rh, um <Helmet> parcial arriscava derrubar as tags adotadas.
           O PageMeta emite o conjunto inteiro e e o padrao das outras 27. */}
-      <PageMeta
-        title="10 motivos científicos · Comida de Dragão"
-        description="A ciência por trás do petisco de larva BSF: alergia alimentar, digestão, aprovação do MAPA e custo-benefício — 10 motivos, com as fontes de cada um."
-        image="/assets/images/produtos/kit-caes.webp"
-      />
+      <PageMeta rota="/ciencia" />
 
       {/* ════ MASTHEAD MAGAZINE ═════════════════════════════════ */}
       <header className="cie-mast">

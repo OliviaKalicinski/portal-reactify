@@ -246,10 +246,7 @@ const Mordida = () => {
 
   return (
     <div className="mordida-lp">
-      <PageMeta
-        title="Novo Mordida de Dragão — snack natural de verdade | Comida de Dragão"
-        description="O novo Mordida de Dragão chegou: petisco natural com 24% de proteína de inseto, sem grão e sem glúten. 180g por R$ 42,20, com 7 dias para devolver."
-      />
+      <PageMeta rota="/mordida" />
 
       {/* ════ FAIXA PASSANTE DE LANÇAMENTO ════
           Decorativa: a mesma informação já vive no eyebrow + sub + chips da

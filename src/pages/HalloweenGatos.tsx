@@ -60,10 +60,7 @@ export default function HalloweenGatos() {
 
   return (
     <div className="hw hwg">
-      <PageMeta
-        title="Halloween dos gatos — Comida de Dragão"
-        description="Suplemento para Gatos de R$ 110 por R$ 85. Rico em taurina. Só até 31/10."
-      />
+      <PageMeta rota="/halloween-gato" />
 
       <div className="hw-faixa" aria-label="Halloween sinistro do Dragão: Suplemento para Gatos de R$ 110 por R$ 85, só até 31/10">
         <div className="hw-faixa-trilho" aria-hidden>

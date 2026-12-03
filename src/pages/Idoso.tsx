@@ -140,12 +140,7 @@ const Idoso = () => {
   const displayPrice = daydeal ? PRICE_DAYDEAL : PRICE; // preço usado nos CTAs
   return (
     <div className="idoso-lp">
-      <PageMeta
-        title="Suplemento para Cão Idoso — proteína que ele aproveita | Comida de Dragão"
-        description="Suplemento para cachorro idoso à base de proteína de inseto: altamente digestível, com glucosamina natural pra articulação. Kit Cachorro pra músculo, disposição e apoio às juntas."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/idoso" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="ilp-hero">

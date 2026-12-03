@@ -163,13 +163,7 @@ const AlergiaGoogle = () => {
           trafego do Google Ads (utm_source proprio + cupom GOOGLE10 embutido)
           e nunca esteve no sitemap. O Ads nao precisa de indexacao: o AdsBot
           rastreia a landing page independente do noindex. */}
-      <PageMeta
-        title="Cão se coça sem parar? Pode ser alergia alimentar — Comida de Dragão"
-        description="Cão que se coça sem parar pode estar reagindo à proteína que come todo dia. Petisco e suplemento de proteína de inseto — nova pro corpo dele, hipoalergênica. Para coceira, queda de pelo e pele."
-        image={HERO_IMG}
-        noindex
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/g/alergia" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="alp-hero">

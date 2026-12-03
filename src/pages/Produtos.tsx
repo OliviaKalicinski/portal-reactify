@@ -466,11 +466,7 @@ const Produtos = () => {
 
   return (
     <div className="qsd8 fofo fofo-verde hj">
-      <PageMeta
-        title="Produtos · Comida de Dragão"
-        description="A linha de proteína de inseto BSF pra pets: Original, Mordida, Suplementos, Rango do Dragão e GRUB — pra cães, gatos, répteis e anfíbios. Ficha técnica e compra em um clique."
-        image="/assets/images/nossos-produtos.webp"
-      />
+      <PageMeta rota="/produtos" />
       <img className="qsd8-bg" src="/assets/bg-clouds.jpg" alt="" aria-hidden="true" />
 
       <div className="qsd8-wrap hj-wrap">

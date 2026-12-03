@@ -275,11 +275,7 @@ const ARTIGOS: ItemLista[] = [
 const Biblioteca = () => {
   return (
     <div className="qsd8 fofo fofo-verde hj hj-serio">
-      <PageMeta
-        title="Biblioteca Científica · Comida de Dragão"
-        description="17 papers peer-reviewed sobre proteína de inseto BSF na alimentação de cães e gatos. Digestibilidade, microbiota, alergia, reviews — a ciência que embasa o Dragão."
-        image="/assets/images/canal-dragao-cover.webp"
-      />
+      <PageMeta rota="/biblioteca" />
       <img className="qsd8-bg" src="/assets/bg-clouds.jpg" alt="" aria-hidden="true" />
 
       <div className="qsd8-wrap hj-wrap">

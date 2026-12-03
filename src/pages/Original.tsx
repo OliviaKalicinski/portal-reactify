@@ -125,12 +125,7 @@ const Original = () => {
   const daydeal = isDayOfClienteActive(); // 🧪 flag Dia do Cliente — src/lib/promotions.ts
   return (
     <div className="original-lp">
-      <PageMeta
-        title="Comida de Dragão Original — petisco hipoalergênico que transforma a saúde do pet"
-        description="Petisco com proteína única de Mosca Soldado Negra. Hipoalergênico, no mínimo 40% de proteína, 88,9% digestibilidade."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/original" preload={HERO_IMG} />
       {/* preload da hero image — melhora LCP em tráfego pago */}
 
       {/* ════ HERO ═══════════════════════════════════════════════ */}

@@ -157,12 +157,7 @@ const Alergia = () => {
   const displayPrice = daydeal ? PRICE_DAYDEAL : PRICE; // preço usado nos CTAs
   return (
     <div className="alergia-lp">
-      <PageMeta
-        title="Cão se coça sem parar? Pode ser alergia alimentar — Comida de Dragão"
-        description="Cão que se coça sem parar pode estar reagindo à proteína que come todo dia. Petisco e suplemento de proteína de inseto — nova pro corpo dele, hipoalergênica. Para coceira, queda de pelo e pele."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/alergia" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="alp-hero">

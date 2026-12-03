@@ -142,13 +142,7 @@ const InsetoGoogle = () => {
           organica. Existe so pra separar o trafego do Google Ads (utm_source proprio
           + GOOGLE10 embutido) e nunca entra no sitemap. O AdsBot rastreia a landing
           independente do noindex. */}
-      <PageMeta
-        title="Proteína de inseto para cachorro | Comida de Dragão"
-        description={`Petisco de larva de inseto para cães: no mínimo 40% de proteína, 88,9% digestível, 1 ingrediente. Kit Cachorro com 10% de desconto${fg(" e frete grátis", "")}.`}
-        image={HERO_IMG}
-        preload={HERO_IMG}
-        noindex
-      />
+      <PageMeta rota="/g/inseto" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="cur-hero">

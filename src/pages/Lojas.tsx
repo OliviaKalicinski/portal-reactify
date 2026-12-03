@@ -76,11 +76,7 @@ export default function Lojas() {
 
   return (
     <div className="portal-page lojas-page skin-1">
-      <PageMeta
-        title="Onde Encontrar — Comida de Dragão"
-        description="+30 lojas parceiras em SP, RJ e todo o Brasil. Encontre Comida de Dragão perto de você."
-        image="/assets/images/canal-dragao-cover.webp"
-      />
+      <PageMeta rota="/lojas" />
 
       {/* HERO — padrão portal */}
       <section className="archive-hero">

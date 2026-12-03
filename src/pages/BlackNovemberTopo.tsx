@@ -166,10 +166,7 @@ export default function BlackNovemberTopo() {
 
   return (
     <div className="bnts">
-      <PageMeta
-        title="Kit Completo para Cães por R$ 92,30 — Black Flyday — Comida de Dragão"
-        description={`Black Flyday: o Kit Completo de proteína de larva para cães (Original, Mordida e Suplemento) de R$ ${KIT.cheio} por R$ ${KIT.agora}. Até ${FIM_POR_EXTENSO}.`}
-      />
+      <PageMeta rota="/black-november-topo" />
 
       <header className="bnts-cabeca">
         <a href="https://www.comidadedragao.com.br/collections/produtos" aria-label="Comida de Dragão: ver a loja">

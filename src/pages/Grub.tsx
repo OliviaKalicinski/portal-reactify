@@ -233,12 +233,7 @@ const Grub = () => {
   const daydeal = isDayOfClienteActive(); // 🧪 flag Dia do Cliente — src/lib/promotions.ts
   return (
     <div className="grub-lp">
-      <PageMeta
-        title="Alimentação para répteis e anfíbios · três insetos num pó — Comida de Dragão"
-        description="Alimento em pó de três insetos — larva, grilo e tenébrio — já com o cálcio certo. Mistura com água e vira gel. Para gecko, teiú, dragão-barbudo e mais."
-        image={OG_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/grub" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="grb-hero">

@@ -125,12 +125,7 @@ const Conheca = () => {
   const displayPrice = daydeal ? PRICE_DAYDEAL : PRICE_OFF;
   return (
     <div className="conheca-lp">
-      <PageMeta
-        title={`Conheça a Comida de Dragão — o Kit Cachorro com 10% off${fg(" e frete grátis", "")}`}
-        description={`Alimento pra pet feito de larva de inseto: hipoalergênica, digestível e o seu cão ama. Kit Cachorro com cupom BEMZAO (10% off)${fg(" e frete grátis", "")}.`}
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/conheca" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="cnh-hero">

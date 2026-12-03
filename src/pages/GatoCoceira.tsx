@@ -135,12 +135,7 @@ const GatoCoceira = () => {
   useEffect(() => { captureEntryUtms(); }, []);
   return (
     <div className="gato-lp">
-      <PageMeta
-        title="Para quem tem gato: proteína de inseto com taurina — Comida de Dragão"
-        description="Kit para Gatos: larvinhas inteiras e um pó com taurina pra misturar na comida. Proteína que ele nunca comeu. São 7 dias para devolver, com o produto lacrado."
-        image={HERO_IMG}
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/gatos" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="gcp-hero">

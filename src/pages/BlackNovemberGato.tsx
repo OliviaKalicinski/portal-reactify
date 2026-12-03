@@ -123,10 +123,7 @@ export default function BlackNovemberGato() {
 
   return (
     <div className="bn bng">
-      <PageMeta
-        title="Black November dos gatos — Comida de Dragão"
-        description={`O suplemento do seu gato, de R$ ${PRECO_DE} por R$ ${PRECO}. ${JANELA_POR_EXTENSO[0].toUpperCase() + JANELA_POR_EXTENSO.slice(1)}.`}
-      />
+      <PageMeta rota="/black-november-gato" />
 
       <div className="bn-faixa" aria-label={`Black November dos gatos: Suplemento para Gatos de R$ ${PRECO_DE} por R$ ${PRECO}, ${JANELA_POR_EXTENSO}`}>
         <div className="bn-faixa-trilho" aria-hidden>

@@ -302,11 +302,7 @@ const LINKS: ItemLista[] = [
 const Imprensa = () => {
   return (
     <div className="qsd8 fofo fofo-verde hj hj-serio">
-      <PageMeta
-        title="Imprensa & Cobertura · Comida de Dragão"
-        description="20+ links curados — Globo, G1, BBC, Exame, ArchDaily. O que falam sobre a Comida de Dragão, a Lets Fly e o inseto que tá mudando o jogo."
-        image="/assets/images/canal-dragao-cover.webp"
-      />
+      <PageMeta rota="/imprensa" />
       <img className="qsd8-bg" src="/assets/bg-clouds.jpg" alt="" aria-hidden="true" />
 
       <div className="qsd8-wrap hj-wrap">

@@ -88,11 +88,7 @@ export default function Matilde() {
 
   return (
     <div className="portal-page matilde-page skin-3">
-      <PageMeta
-        title="Quero Alimentar Bem — Matilde & Comida de Dragão"
-        description="Um ingrediente. No mínimo 40% de proteína. Zero conservante. O petisco que tutores que pesquisam escolhem."
-        image="/assets/images/matilde/7.webp"
-      />
+      <PageMeta rota="/matilde" />
 
       {/* ══ 1. HERO ═══════════════════════════════════════════════ */}
       <section className="m-hero">

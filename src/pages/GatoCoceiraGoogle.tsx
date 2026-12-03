@@ -151,13 +151,7 @@ const GatoCoceiraGoogle = () => {
           trafego do Google Ads (utm_source proprio + cupom GOOGLE10 embutido)
           e nunca esteve no sitemap. O Ads nao precisa de indexacao: o AdsBot
           rastreia a landing page independente do noindex. */}
-      <PageMeta
-        title="Gato se coçando e perdendo pelo? Pode ser a comida — Comida de Dragão"
-        description="Gato que se coça, se lambe demais e perde pelo — e a pulga já foi descartada. Proteína nova de inseto: o corpo dele nunca viu, então não reage. Kit para Gatos com taurina."
-        image={HERO_IMG}
-        noindex
-        preload={HERO_IMG}
-      />
+      <PageMeta rota="/g/gato-coceira" preload={HERO_IMG} />
 
       {/* ════ HERO ════ */}
       <section className="gcp-hero">

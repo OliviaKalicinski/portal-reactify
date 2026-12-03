@@ -67,10 +67,7 @@ export default function Halloween() {
 
   return (
     <div className="hw">
-      <PageMeta
-        title="Larvas e Travessuras — Comida de Dragão"
-        description="Halloween da Comida de Dragão: compre um kit e ganhe um suplemento. Só até 31/10."
-      />
+      <PageMeta rota="/halloween" />
 
       {/* Topo no molde da /original (Olivia, 18/10): logo à esquerda, promoção de cara,
           "Larvas e Travessuras" em cima da foto, barra fixa de compra no pé. */}

@@ -4,79 +4,83 @@ import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 
-/* ── HTML POR ROTA, SÓ PRAS META TAGS (28/09/2026) ─────────────────────────
-   O robô de preview do WhatsApp/Facebook NÃO roda JavaScript: ele lê o
-   index.html estático, e toda rota saía como "Hub do Dragão" (ver PageMeta.tsx).
-   No build, copia o index.html pra dist/<rota>/index.html trocando title,
-   description e og:/twitter:. O app é o mesmo — só o <head> muda.
-   ⚠️ Depende de a hospedagem servir dist/<rota>/index.html antes do fallback
-   da SPA. Conferir depois do Publish: curl na rota e ler o og:title. */
-import { FIM_POR_EXTENSO, JANELA_POR_EXTENSO } from "./src/lib/blackNovember";
+/* ── HTML POR ROTA, PARA AS META TAGS (28/09/2026; reescrito em 03/12/2026) ──────
+   O robô de preview do WhatsApp/Facebook NÃO roda JavaScript: ele lê o HTML fixo.
+   No build, cada rota de src/lib/metas.ts ganha dist/<rota>/index.html com o <head>
+   certo (title, description, canonical, og:, twitter:, robots e dados estruturados),
+   e o sitemap.xml sai da mesma lista. O app é o mesmo: só o <head> muda.
+   O texto NÃO mora aqui: mora em src/lib/metas.ts.
+   ⚠️ Depende de a hospedagem servir dist/<rota>/index.html antes do fallback da SPA
+   (o Vercel serve: a /rango funciona assim desde 28/09). Conferir depois do Publish:
+   curl na rota e ler o <title>. */
+import { METAS, ORGANIZATION, WEBSITE, SITE, IMAGEM_PADRAO, urlAbsoluta } from "./src/lib/metas";
 
-const SITE = "https://caverna.comidadedragao.com.br";
-/* "De 03 a 30 de novembro", com a primeira letra maiúscula para começar frase. */
-const JANELA = JANELA_POR_EXTENSO[0].toUpperCase() + JANELA_POR_EXTENSO.slice(1);
-const METAS_POR_ROTA: Record<string, { title: string; description: string; image: string }> = {
-  rango: {
-    title: "Rango do Dragão — o alimento completo da Comida de Dragão, feito com inseto",
-    description: "Comida natural úmida e completa para cães adultos, com proteína de inseto. Pouch de 500 g.",
-    image: `${SITE}/assets/images/og-default.jpg`,
-  },
-  "qual-dragao": {
-    title: "Que dragão mora na sua casa? — Comida de Dragão",
-    description: "Seis perguntas sobre o seu pet. No fim, o veredito do Dragão, com a foto dele dentro.",
-    image: `${SITE}/assets/images/og-qual-dragao.jpg`,
-  },
-  /* Halloween 2026 (Olivia, 19/10): cena da cozinha do Magnific (criação kszY4Ii16B), 1200×630 */
-  halloween: {
-    title: "Larvas e Travessuras — Comida de Dragão",
-    description: "Promoção sinistra de Halloween: compre um kit e ganhe um suplemento. Só até 31/10.",
-    image: `${SITE}/assets/images/og-halloween.jpg`,
-  },
-  /* Black November 2026 (03 a 30/11). 🔴 A imagem própria é peça da Bianca e ainda não existe:
-     até ela chegar, vale a og-default. Quando a peça entrar, salvar como
-     public/assets/images/og-black-november.jpg (1200×630) e trocar a linha abaixo.
-     Lembrete do inventário de LPs: mudou a copy da página, muda a descrição aqui também. */
-  "black-november": {
-    title: "Black November — Comida de Dragão",
-    description: `Compre um kit e ganhe um suplemento. E o suplemento avulso pela metade do preço. ${JANELA}.`,
-    image: `${SITE}/assets/images/og-default.jpg`,
-  },
-  /* Gatos, 03 a 30/11: a prévia diz taurina e preço, que é o que faz tutor de gato abrir. */
-  "black-november-gato": {
-    title: "Black November dos gatos — Comida de Dragão",
-    description: `O suplemento do seu gato de R$ 110 por R$ 82,50 (25% OFF). ${JANELA}.`,
-    image: `${SITE}/assets/images/og-default.jpg`,
-  },
-  /* A de topo, para público frio: a prévia diz o preço, porque é a oferta que faz a pessoa abrir. */
-  "black-november-topo": {
-    title: "Você é novo por aqui? Pega esse presente — Comida de Dragão",
-    description: `O kit inteiro de proteína de larva para cães, de R$ 184,60 por R$ 92,30. Até ${FIM_POR_EXTENSO}.`,
-    image: `${SITE}/assets/images/og-default.jpg`,
-  },
-};
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const INICIO = "<!-- METAS:INICIO";
+const FIM = "<!-- METAS:FIM -->";
+
+function blocoDeMetas(rota: string) {
+  const m = METAS[rota];
+  const url = rota === "/" ? `${SITE}/` : `${SITE}${rota}`;
+  const img = urlAbsoluta(m.image ?? IMAGEM_PADRAO);
+  const t = esc(m.title);
+  const d = esc(m.description);
+  const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+  return [
+    `${INICIO} rota ${rota}: gerado de src/lib/metas.ts -->`,
+    `<title data-rh="true">${t}</title>`,
+    `<meta data-rh="true" name="description" content="${d}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    m.noindex ? `<meta name="robots" content="noindex,nofollow" />` : "",
+    `<meta data-rh="true" property="og:type" content="website" />`,
+    `<meta data-rh="true" property="og:site_name" content="Comida de Dragão" />`,
+    `<meta data-rh="true" property="og:locale" content="pt_BR" />`,
+    `<meta data-rh="true" property="og:title" content="${t}" />`,
+    `<meta data-rh="true" property="og:description" content="${d}" />`,
+    `<meta data-rh="true" property="og:image" content="${img}" />`,
+    `<meta data-rh="true" property="og:url" content="${url}" />`,
+    `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
+    `<meta data-rh="true" name="twitter:site" content="@comidadedragao" />`,
+    `<meta data-rh="true" name="twitter:title" content="${t}" />`,
+    `<meta data-rh="true" name="twitter:description" content="${d}" />`,
+    `<meta data-rh="true" name="twitter:image" content="${img}" />`,
+    ld(ORGANIZATION),
+    rota === "/" ? ld(WEBSITE) : "",
+    FIM,
+  ].filter(Boolean).join("\n    ");
+}
+
+const trocarBloco = (html: string, rota: string) => {
+  const a = html.indexOf(INICIO);
+  const b = html.indexOf(FIM);
+  if (a < 0 || b < 0) throw new Error("index.html sem os marcadores METAS:INICIO/METAS:FIM");
+  return html.slice(0, a) + blocoDeMetas(rota) + html.slice(b + FIM.length);
+};
+
 function htmlPorRota() {
   return {
     name: "html-por-rota",
-    apply: "build" as const,
+    /* home (e modo de desenvolvimento): o <head> da "/" */
+    transformIndexHtml: (html: string) => trocarBloco(html, "/"),
     closeBundle() {
       const base = path.resolve(__dirname, "dist/index.html");
       if (!fs.existsSync(base)) return;
       const html = fs.readFileSync(base, "utf8");
-      for (const [rota, m] of Object.entries(METAS_POR_ROTA)) {
-        const out = html
-          .replace(/(<title[^>]*>)[^<]*<\/title>/, `$1${esc(m.title)}</title>`)
-          .replace(/(name="description" content=")[^"]*/, `$1${esc(m.description)}`)
-          .replace(/(property="og:title" content=")[^"]*/, `$1${esc(m.title)}`)
-          .replace(/(property="og:description" content=")[^"]*/, `$1${esc(m.description)}`)
-          .replace(/(property="og:image" content=")[^"]*/, `$1${m.image}`)
-          .replace(/(name="twitter:title" content=")[^"]*/, `$1${esc(m.title)}`)
-          .replace(/(name="twitter:description" content=")[^"]*/, `$1${esc(m.description)}`)
-          .replace(/(name="twitter:image" content=")[^"]*/, `$1${m.image}`);
-        fs.mkdirSync(path.resolve(__dirname, `dist/${rota}`), { recursive: true });
-        fs.writeFileSync(path.resolve(__dirname, `dist/${rota}/index.html`), out);
+      for (const [rota, m] of Object.entries(METAS)) {
+        if (rota === "/" || rota === "*" || m.semHtmlFixo) continue;
+        const dir = path.resolve(__dirname, `dist${rota}`);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), trocarBloco(html, rota));
       }
+      /* 404: o fallback da SPA serve dist/index.html (a home), mas com noindex
+         nada muda para o Google, que só vê 404 pelo que a página diz. Fica como está. */
+      const urls = Object.entries(METAS)
+        .filter(([, m]) => m.sitemap && !m.noindex)
+        .map(([rota]) => `  <url><loc>${rota === "/" ? `${SITE}/` : `${SITE}${rota}`}</loc></url>`);
+      fs.writeFileSync(
+        path.resolve(__dirname, "dist/sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<!-- gerado no build a partir de src/lib/metas.ts (sitemap: true) -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+      );
     },
   };
 }

@@ -194,11 +194,7 @@ const Matilha = () => {
   return (
     <div className="qsd8 fofo">
       {egg && <TrashEgg onClose={() => setEgg(false)} />}
-      <PageMeta
-        title="Bem-vindo à Matilha — Comida de Dragão"
-        description="Onboarding de creators da Comida de Dragão. Do primeiro acesso ao Inflowz até a ideia do primeiro post. Você é da matilha agora."
-        image="/assets/images/poster-punk-converte.webp"
-      />
+      <PageMeta rota="/matilha" />
 
       {/* filtro duotone (ink -> lime) aplicado aos PNGs de pixel */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
