@@ -405,7 +405,7 @@ const PainelCreator = ({ demo = false }: { demo?: boolean } = {}) => {
   return (
     /* visual "fofo" (aprovado pela Olivia em 14/10/2026): pastel, cantos redondos, mesmo espírito de janelinha */
     <div className="qsd8 fofo pc-fofo pc-mt-c">
-      <PageMeta rota="/painel" />
+      <PageMeta rota={demo ? "/demo" : "/painel"} />
       <img className="qsd8-bg" src="/assets/bg-clouds.jpg" alt="" aria-hidden="true" />
       <div className="qsd8-wrap">
         {estado !== "pronto" && (
