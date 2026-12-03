@@ -35,9 +35,12 @@ describe("metas por rota", () => {
     for (const f of paginas) {
       const s = fs.readFileSync(path.resolve(__dirname, "../pages", f), "utf8");
       for (const m of s.matchAll(/<PageMeta([^>]*)\/>/g)) {
-        const rota = m[1].match(/rota="([^"]+)"/)?.[1];
-        expect(rota, f).toBeDefined();
-        expect(METAS[rota!], `${f} → ${rota}`).toBeDefined();
+        /* rota="/x" ou rota={cond ? "/x" : "/y"}: toda rota citada tem de existir */
+        const attr = m[1].match(/rota=(\{[^}]*\}|"[^"]+")/)?.[1];
+        expect(attr, f).toBeDefined();
+        const rotas = [...attr!.matchAll(/"([^"]+)"/g)].map((r) => r[1]);
+        expect(rotas.length, f).toBeGreaterThan(0);
+        for (const rota of rotas) expect(METAS[rota], `${f} → ${rota}`).toBeDefined();
         expect(m[1], f).not.toMatch(/\b(title|description|image)=/);
       }
     }

@@ -111,6 +111,8 @@ export const METAS: Record<string, Meta> = {
     description: "Onboarding de creators da Comida de Dragão: do primeiro acesso ao Inflowz até a ideia do primeiro post. Você é da matilha agora.",
   },
   "/painel": { title: "Meu painel | Matilha do Dragão", description: "Painel do creator da Matilha do Dragão.", noindex: true },
+  /* demonstração do painel com dados fictícios, para quem é de fora (25/11/2026) */
+  "/demo": { title: "Demonstração do painel | Matilha do Dragão", description: "Demonstração do painel do creator da Matilha do Dragão, com dados fictícios.", noindex: true },
   "/onboarding": { title: t("Manual do Criador"), description: "Manual do Criador da Casa de Lives: entre na nossa matilha.", noindex: true },
   "/obrigado": { title: t("Acesso liberado"), description: "Você está dentro da caverna do Dragão.", noindex: true },
 
